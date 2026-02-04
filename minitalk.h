@@ -6,7 +6,7 @@
 /*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/31 17:18:56 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/02 15:33:04 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/03 15:36:23 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,11 @@
 # include <limits.h>
 # include <stdio.h>
 
-int	verif_pid_max(char *str);
-int	is_valid_pid(char *str);
-int	ft_atoi(const char *nptr);
+int		verif_pid_max(char *str);
+int		is_valid_pid(char *str);
+int		ft_atoi(const char *nptr);
+int		ft_strlen(char *str);
+
+char	*ft_itoa(int nbr);
 
 #endif
