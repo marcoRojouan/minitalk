@@ -6,7 +6,7 @@
 /*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 12:50:54 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/03 15:36:45 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/20 13:13:56 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	verif_pid_max(char *str)
 
 int	is_valid_pid(char *str)
 {
-	int	i;
+	int		i;
 
 	i = 0;
 	if (!str)

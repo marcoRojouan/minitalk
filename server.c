@@ -6,7 +6,7 @@
 /*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 12:50:59 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/03 15:36:03 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/04 14:02:55 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,15 +40,16 @@ static int	print_serverpid(void)
 
 	pid = getpid();
 	pid_to_print = ft_itoa(pid);
+	if (!pid_to_print)
+		return (0);
 	write(1, pid_to_print, ft_strlen(pid_to_print));
 	write(1, "\n", 1);
 	free(pid_to_print);
+	return (1);
 }
 
 int	main(void)
 {
-	int	verif;
-
 	signal(SIGUSR1, signal_handler);
 	signal(SIGUSR2, signal_handler);
 	if (print_serverpid() == 0)
