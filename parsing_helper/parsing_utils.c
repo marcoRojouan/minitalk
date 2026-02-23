@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: loup <loup@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 15:15:33 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/23 16:32:16 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/23 17:46:30 by loup             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,27 +22,6 @@ int	ft_strlen(char *str)
 	while (str[i])
 		i++;
 	return (i);
-}
-
-char	*ft_strdup(char *s)
-{
-	char	*dup;
-	int		i;
-	int		len;
-
-	len = ft_strlen(s);
-	dup = NULL;
-	dup = malloc(sizeof(char) * len + 1);
-	if (!dup)
-		return (0);
-	i = 0;
-	while (i < len)
-	{
-		dup[i] = s[i];
-		i++;
-	}
-	dup[i] = '\0';
-	return (dup);
 }
 
 static int	ft_nbrlen(long nbr)
@@ -114,29 +93,15 @@ int	ft_atoi(const char *nptr)
 	return (nbr * multi);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+void	*ft_memcpy(void *dest, const void *src, unsigned int n)
 {
-	int		s1len;
-	int		s2len;
-	int		i;
-	int		j;
-	char	*tab;
+	unsigned int	i;
 
-	if (!s1 || !s2)
-		return (NULL);
-	s1len = ft_strlen(s1);
-	s2len = ft_strlen(s2);
-	tab = NULL;
-	tab = malloc(sizeof(char) * (s1len + s2len) + 1);
-	if (!tab)
-		return (0);
 	i = 0;
-	j = 0;
-	while (s1[i])
-		tab[j++] = s1[i++];
-	i = 0;
-	while (s2[i])
-		tab[j++] = s2[i++];
-	tab[j] = 0;
-	return (tab);
+	while (i < n)
+	{
+		((unsigned char *)dest)[i] = ((unsigned char *)src)[i];
+		i++;
+	}
+	return (dest);
 }

@@ -3,26 +3,41 @@
 /*                                                        :::      ::::::::   */
 /*   server.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: loup <loup@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 12:50:59 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/23 16:58:57 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/23 18:04:26 by loup             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minitalk.h>
-#define BUFFER 1024
 
-char  *string_append(char *buffer, unsigned char bits)
+char	*string_append(char *buffer, unsigned char c)
 {
-	
+	char	*new_buffer;
+	size_t	len;
+
+	len = 0;
+	if (buffer)
+		len = ft_strlen(buffer);
+	new_buffer = malloc(len + 2);
+	if (!new_buffer)
+		return (NULL);
+	if (buffer)
+	{
+		ft_memcpy(new_buffer, buffer, len);
+		free(buffer);
+	}
+	new_buffer[len] = c;
+	new_buffer[len + 1] = '\0';
+	return (new_buffer);
 }
+
 static void	signal_handler(int sig)
 {
 	static unsigned char	bits;
 	static int				count;
 	static char				*buffer;
-	static int 				i = 0;
 
 	if (sig == SIGUSR2)
 		bits = bits | 1 << count;
@@ -31,14 +46,18 @@ static void	signal_handler(int sig)
 	{
 		if (bits == 0)
 		{
-			write(1, "\n", 1);
-			i = 0;
+			if (buffer)
+			{
+				write(1, buffer, ft_strlen(buffer));
+				write(1, "\n", 1);
+				free(buffer);
+				buffer = NULL;
+			}
 		}
 		else
-			string_append(buffer, bits);
+			buffer = string_append(buffer, bits);
 		bits = 0;
 		count = 0;
-		i++;
 	}
 }
 
