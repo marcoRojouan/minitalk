@@ -6,16 +6,23 @@
 /*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 12:50:59 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/04 14:02:55 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/23 16:58:57 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minitalk.h>
+#define BUFFER 1024
 
+char  *string_append(char *buffer, unsigned char bits)
+{
+	
+}
 static void	signal_handler(int sig)
 {
 	static unsigned char	bits;
 	static int				count;
+	static char				*buffer;
+	static int 				i = 0;
 
 	if (sig == SIGUSR2)
 		bits = bits | 1 << count;
@@ -25,11 +32,13 @@ static void	signal_handler(int sig)
 		if (bits == 0)
 		{
 			write(1, "\n", 1);
+			i = 0;
 		}
 		else
-			write(1, &bits, 1);
+			string_append(buffer, bits);
 		bits = 0;
 		count = 0;
+		i++;
 	}
 }
 

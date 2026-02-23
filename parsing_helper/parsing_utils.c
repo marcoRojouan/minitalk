@@ -6,7 +6,7 @@
 /*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 15:15:33 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/20 12:41:30 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/02/23 16:32:16 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,4 +112,31 @@ int	ft_atoi(const char *nptr)
 		i++;
 	}
 	return (nbr * multi);
+}
+
+char	*ft_strjoin(char *s1, char *s2)
+{
+	int		s1len;
+	int		s2len;
+	int		i;
+	int		j;
+	char	*tab;
+
+	if (!s1 || !s2)
+		return (NULL);
+	s1len = ft_strlen(s1);
+	s2len = ft_strlen(s2);
+	tab = NULL;
+	tab = malloc(sizeof(char) * (s1len + s2len) + 1);
+	if (!tab)
+		return (0);
+	i = 0;
+	j = 0;
+	while (s1[i])
+		tab[j++] = s1[i++];
+	i = 0;
+	while (s2[i])
+		tab[j++] = s2[i++];
+	tab[j] = 0;
+	return (tab);
 }
