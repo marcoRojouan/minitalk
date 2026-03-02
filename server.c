@@ -3,14 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   server.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: loup <loup@student.42.fr>                  +#+  +:+       +#+        */
+/*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 12:50:59 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/02/23 18:04:26 by loup             ###   ########.fr       */
+/*   Updated: 2026/03/02 10:44:14 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <minitalk.h>
+
+void	print_buffer(char *buffer)
+{
+	write(1, buffer, ft_strlen(buffer));
+	write(1, "\n", 1);	
+}
 
 char	*string_append(char *buffer, unsigned char c)
 {
@@ -48,8 +54,7 @@ static void	signal_handler(int sig)
 		{
 			if (buffer)
 			{
-				write(1, buffer, ft_strlen(buffer));
-				write(1, "\n", 1);
+				print_buffer(buffer);
 				free(buffer);
 				buffer = NULL;
 			}
