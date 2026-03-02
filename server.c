@@ -6,7 +6,7 @@
 /*   By: mrojouan <mrojouan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 12:50:59 by mrojouan          #+#    #+#             */
-/*   Updated: 2026/03/02 10:44:14 by mrojouan         ###   ########.fr       */
+/*   Updated: 2026/03/02 13:28:18 by mrojouan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	print_buffer(char *buffer)
 {
 	write(1, buffer, ft_strlen(buffer));
-	write(1, "\n", 1);	
+	write(1, "\n", 1);
 }
 
 char	*string_append(char *buffer, unsigned char c)
